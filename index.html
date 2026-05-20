@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Beauty & Spa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #f5f0e8;
+  --cream2: #ede6d6;
+  --dark: #1a1610;
+  --dark2: #2c2618;
+  --gold: #b8924a;
+  --gold-light: #d4aa6a;
+  --gold-pale: #f0e4cc;
+  --text: #3a3228;
+  --muted: #8a7d6e;
+  --white: #fdfaf4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(245,240,232,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(184,146,74,0.15);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--dark);
+}
+
+.logo span { color: var(--gold); font-style: italic; }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--gold);
+  padding: 10px 22px;
+  border-radius: 1px;
+  transition: background 0.3s;
+}
+
+.nav-cta:hover { background: var(--gold-light); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 3rem 5rem 5rem;
+  position: relative;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--dark);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 380px;
+  margin-bottom: 3rem;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  animation: fadeUp 0.8s 0.45s ease both;
+}
+
+.btn-book {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--dark);
+  padding: 16px 36px;
+  border-radius: 1px;
+  transition: all 0.3s;
+}
+
+.btn-book:hover { background: var(--gold); transform: translateY(-2px); }
+
+.btn-explore {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s;
+}
+
+.btn-explore:hover { color: var(--gold); }
+
+.btn-explore::after {
+  content: '→';
+  transition: transform 0.3s;
+}
+
+.btn-explore:hover::after { transform: translateX(4px); }
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(184,146,74,0.2);
+  animation: fadeUp 0.8s 0.6s ease both;
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--dark);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 1.2s 0.2s ease both;
+}
+
+.hero-image-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, #c9a96e22 0%, transparent 50%),
+    linear-gradient(to bottom, var(--dark2), #4a3d2a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8924a' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-img-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 3rem;
+}
+
+.hero-circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,146,74,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  position: relative;
+  animation: rotate 20s linear infinite;
+}
+
+.hero-circle::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,146,74,0.2);
+}
+
+.hero-circle-inner {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(184,146,74,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: rotate 20s linear infinite reverse;
+}
+
+.hero-icon {
+  font-size: 4rem;
+  filter: sepia(1) saturate(0.5);
+}
+
+.hero-badge {
+  background: rgba(184,146,74,0.15);
+  border: 1px solid rgba(184,146,74,0.3);
+  border-radius: 2px;
+  padding: 1rem 2rem;
+  display: inline-block;
+}
+
+.hero-badge p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+
+.hero-badge span {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(212,170,106,0.6);
+  font-weight: 300;
+}
+
+.floating-tag {
+  position: absolute;
+  background: var(--white);
+  border: 1px solid rgba(184,146,74,0.2);
+  border-radius: 2px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 300;
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 4px 24px rgba(26,22,16,0.1);
+}
+
+.floating-tag.t1 { top: 20%; left: 8%; animation-delay: 0s; }
+.floating-tag.t2 { bottom: 25%; right: 6%; animation-delay: 2s; }
+.floating-tag .tag-val { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--gold); display: block; }
+
+/* SERVICES */
+.services {
+  padding: 8rem 5rem;
+  background: var(--white);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 4rem;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  color: var(--dark);
+  line-height: 1.15;
+}
+
+.section-title em { font-style: italic; color: var(--gold); }
+
+.view-all {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(138,125,110,0.3);
+}
+
+.view-all:hover { color: var(--gold); border-color: var(--gold); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.service-card {
+  background: var(--cream);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover { background: var(--dark); border-color: rgba(184,146,74,0.15); transform: translateY(-4px); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover .service-name { color: var(--white); }
+.service-card:hover .service-desc { color: rgba(253,250,244,0.5); }
+.service-card:hover .service-price { color: var(--gold-light); }
+.service-card:hover .service-num { color: rgba(184,146,74,0.2); }
+
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: rgba(184,146,74,0.15);
+  line-height: 1;
+  margin-bottom: 1rem;
+  transition: color 0.4s;
+}
+
+.service-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 0.75rem;
+  transition: color 0.4s;
+}
+
+.service-desc {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  transition: color 0.4s;
+}
+
+.service-price {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: 400;
+  transition: color 0.4s;
+}
+
+/* FEATURED */
+.featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+}
+
+.featured-visual {
+  background: linear-gradient(160deg, var(--dark2), #3d3020);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-visual::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,146,74,0.1);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.featured-visual::after {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,146,74,0.05);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ritual-card {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.ritual-icon {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 2rem;
+  animation: float 5s ease-in-out infinite;
+}
+
+.ritual-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-light);
+  margin-bottom: 1rem;
+}
+
+.ritual-duration {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(212,170,106,0.5);
+  font-weight: 300;
+}
+
+.featured-content {
+  background: var(--gold-pale);
+  padding: 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-content .section-eyebrow { margin-bottom: 1.2rem; }
+
+.featured-content .section-title { margin-bottom: 1.5rem; }
+
+.featured-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--gold);
+  min-width: 24px;
+  padding-top: 1px;
+}
+
+.step-text {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* TEAM */
+.team {
+  padding: 8rem 5rem;
+  background: var(--cream);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.team-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.team-avatar {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(160deg, var(--dark2), #5a4a30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+
+.team-card:hover .team-avatar { transform: scale(1.02); }
+
+.team-avatar-icon {
+  font-size: 5rem;
+  opacity: 0.4;
+  filter: sepia(1);
+}
+
+.team-avatar-pattern {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 30px,
+    rgba(184,146,74,0.03) 30px,
+    rgba(184,146,74,0.03) 31px
+  );
+}
+
+.team-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,22,16,0.85), transparent 50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.team-card:hover .team-overlay { opacity: 1; }
+
+.team-specialty {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  font-weight: 300;
+  margin-bottom: 6px;
+}
+
+.team-bio {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(253,250,244,0.7);
+  line-height: 1.6;
+}
+
+.team-info {
+  padding: 1.25rem 0.5rem;
+}
+
+.team-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.team-role {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  padding: 8rem 5rem;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30rem;
+  color: rgba(184,146,74,0.04);
+  position: absolute;
+  top: -5rem;
+  left: 2rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.testimonials .section-eyebrow { color: var(--gold); }
+.testimonials .section-title { color: var(--white); }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.testimonial-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(184,146,74,0.15);
+  border-radius: 2px;
+  padding: 2.5rem;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.testimonial-card:hover {
+  background: rgba(184,146,74,0.05);
+  border-color: rgba(184,146,74,0.3);
+  transform: translateY(-4px);
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 1.2rem;
+}
+
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(253,250,244,0.75);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(184,146,74,0.2);
+  border: 1px solid rgba(184,146,74,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--gold-light);
+}
+
+.author-name {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+
+.author-tag {
+  font-size: 11px;
+  color: rgba(184,146,74,0.6);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+
+/* BOOKING */
+.booking {
+  padding: 8rem 5rem;
+  background: var(--gold-pale);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.booking-info .section-title { margin-bottom: 1.5rem; }
+
+.booking-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text);
+}
+
+.contact-icon {
+  width: 36px; height: 36px;
+  background: rgba(184,146,74,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  color: var(--gold);
+}
+
+.booking-form {
+  background: var(--white);
+  padding: 2.5rem;
+  border: 1px solid rgba(184,146,74,0.2);
+}
+
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.form-group input,
+.form-group select {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text);
+  background: var(--cream);
+  border: 1px solid rgba(184,146,74,0.2);
+  border-radius: 1px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.3s;
+  appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus { border-color: var(--gold); }
+
+.btn-submit {
+  width: 100%;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--dark);
+  border: none;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover { background: var(--gold); }
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: rgba(253,250,244,0.5);
+  padding: 4rem 5rem 2rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(184,146,74,0.1);
+  margin-bottom: 2rem;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.footer-logo span { color: var(--gold); font-style: italic; }
+
+.footer-tagline {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  max-width: 240px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(184,146,74,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  color: rgba(184,146,74,0.5);
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.footer-col h4 {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(253,250,244,0.35);
+  font-weight: 400;
+  margin-bottom: 1.2rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-links a {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(253,250,244,0.45);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 300;
+}
+
+.footer-bottom a { color: var(--gold); text-decoration: none; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Lumi<span>ère</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Rituals</a></li>
+    <li><a href="#">Team</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Est. 2018 · Luxury Wellness</div>
+    <h1 class="hero-title">
+      Where beauty<br>
+      meets <em>ritual.</em>
+    </h1>
+    <p class="hero-desc">Indulge in transformative treatments crafted for the modern woman. A sanctuary of calm, beauty, and intentional self-care.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-book">Book a treatment</a>
+      <a href="#services" class="btn-explore">Explore services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Expert therapists</div>
+      </div>
+      <div>
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Treatments offered</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Client satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-bg">
+      <div class="hero-image-overlay"></div>
+      <div class="hero-img-content">
+        <div class="hero-circle">
+          <div class="hero-circle-inner">
+            <span class="hero-icon">🌿</span>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <p>Luxury wellness redefined</p>
+          <span>Johannesburg · South Africa</span>
+        </div>
+      </div>
+    </div>
+    <div class="floating-tag t1">
+      <span class="tag-val">4.9 ★</span>
+      500+ reviews
+    </div>
+    <div class="floating-tag t2">
+      <span class="tag-val">90 min</span>
+      Signature ritual
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">What we offer</div>
+      <h2 class="section-title">Curated <em>treatments</em><br>for every need</h2>
+    </div>
+    <a href="#" class="view-all">View all services</a>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">💆‍♀️</span>
+      <h3 class="service-name">Facial Therapy</h3>
+      <p class="service-desc">Deep cleansing, hydration, and rejuvenation tailored to your skin type.</p>
+      <span class="service-price">From R 650</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">🪷</span>
+      <h3 class="service-name">Body Rituals</h3>
+      <p class="service-desc">Full-body exfoliation, wraps, and massages using natural botanicals.</p>
+      <span class="service-price">From R 850</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">💅</span>
+      <h3 class="service-name">Nail Artistry</h3>
+      <p class="service-desc">Precision manicures, pedicures, and nail art by specialist technicians.</p>
+      <span class="service-price">From R 320</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">✨</span>
+      <h3 class="service-name">Hair Studio</h3>
+      <p class="service-desc">Cuts, colour, treatments, and styling for all hair types and textures.</p>
+      <span class="service-price">From R 450</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED RITUAL -->
+<section class="featured">
+  <div class="featured-visual">
+    <div class="ritual-card">
+      <span class="ritual-icon">🌸</span>
+      <div class="ritual-name">The Golden Hour Ritual</div>
+      <div class="ritual-duration">90 minutes · R 1,850</div>
+    </div>
+  </div>
+  <div class="featured-content">
+    <div class="section-eyebrow">Signature experience</div>
+    <h2 class="section-title">Our most <em>beloved</em> treatment</h2>
+    <p class="featured-desc">A full sensory journey combining ancient wellness techniques with modern luxury. The ultimate gift to yourself or someone special.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">I</span>
+        <span class="step-text">Warm rose and jasmine foot soak to begin your relaxation journey</span>
+      </div>
+      <div class="step">
+        <span class="step-num">II</span>
+        <span class="step-text">Full-body exfoliation with 24k gold and shea butter scrub</span>
+      </div>
+      <div class="step">
+        <span class="step-num">III</span>
+        <span class="step-text">60-minute hot stone and aromatherapy full-body massage</span>
+      </div>
+      <div class="step">
+        <span class="step-num">IV</span>
+        <span class="step-text">Brightening vitamin C facial with jade roller and LED therapy</span>
+      </div>
+    </div>
+    <a href="#booking" class="btn-book" style="align-self:flex-start;">Reserve this ritual</a>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Our specialists</div>
+      <h2 class="section-title">Meet your <em>therapists</em></h2>
+    </div>
+    <a href="#" class="view-all">Full team</a>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">
+        <div class="team-avatar-pattern"></div>
+        <span class="team-avatar-icon">🌿</span>
+        <div class="team-overlay">
+          <div class="team-specialty">Skincare · Facial therapy</div>
+          <div class="team-bio">8 years of experience in advanced skincare and holistic facial treatments using European techniques.</div>
+        </div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Amahle Dlamini</div>
+        <div class="team-role">Senior Skin Therapist</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">
+        <div class="team-avatar-pattern"></div>
+        <span class="team-avatar-icon">💆‍♀️</span>
+        <div class="team-overlay">
+          <div class="team-specialty">Massage · Body work</div>
+          <div class="team-bio">Trained in Thai, Swedish, and deep tissue massage with a specialty in prenatal care.</div>
+        </div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Nokwanda Mthembu</div>
+        <div class="team-role">Wellness Therapist</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">
+        <div class="team-avatar-pattern"></div>
+        <span class="team-avatar-icon">✂️</span>
+        <div class="team-overlay">
+          <div class="team-specialty">Hair · Colour · Texture</div>
+          <div class="team-bio">Award-winning stylist specialising in natural hair, braids, and precision colour work.</div>
+        </div>
+      </div>
+      <div class="team-info">
+        <div class="team-name">Lerato Mokoena</div>
+        <div class="team-role">Master Hair Stylist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header" style="position:relative;z-index:1;">
+    <div>
+      <div class="section-eyebrow">Client love</div>
+      <h2 class="section-title">What our guests <em>say</em></h2>
+    </div>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The Golden Hour Ritual completely changed how I think about self-care. I left feeling like a completely different person. I'll be back every month."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">TN</div>
+        <div>
+          <div class="author-name">Thandi Nkosi</div>
+          <div class="author-tag">Sandton · Regular client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Amahle is an absolute genius with skin. My hyperpigmentation has improved more in 3 sessions here than in years of trying products on my own."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PM</div>
+        <div>
+          <div class="author-name">Palesa Molefe</div>
+          <div class="author-tag">Rosebank · Monthly client</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The atmosphere alone is worth it. From the moment you walk in, every detail has been thought of. This is what luxury actually feels like."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">ZS</div>
+        <div>
+          <div class="author-name">Zanele Sithole</div>
+          <div class="author-tag">Midrand · First-time guest</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-info">
+    <div class="section-eyebrow">Reserve your visit</div>
+    <h2 class="section-title">Book your <em>escape</em></h2>
+    <p class="booking-desc">Reserve your treatment online or reach out to our team directly. We'll take care of every detail so you can simply arrive and unwind.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        12 Rivonia Boulevard, Sandton, Johannesburg
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        +27 11 234 5678
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        Mon–Sat: 8am – 7pm · Sun: 9am – 4pm
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        hello@lumierespa.co.za
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-form">
+    <div class="form-title">Request a booking</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Surname</label>
+        <input type="text" placeholder="Your surname">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone number</label>
+      <input type="tel" placeholder="+27 __ ___ ____">
+    </div>
+    <div class="form-group">
+      <label>Treatment</label>
+      <select>
+        <option>Select a treatment...</option>
+        <option>Facial Therapy</option>
+        <option>Golden Hour Ritual</option>
+        <option>Body Ritual</option>
+        <option>Nail Artistry</option>
+        <option>Hair Studio</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Preferred date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Preferred time</label>
+        <select>
+          <option>Select time...</option>
+          <option>8:00 AM</option>
+          <option>10:00 AM</option>
+          <option>12:00 PM</option>
+          <option>2:00 PM</option>
+          <option>4:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-submit">Confirm booking request</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Lumi<span>ère</span></div>
+      <p class="footer-tagline">A sanctuary of beauty, wellness, and intentional self-care in the heart of Johannesburg.</p>
+      <div class="footer-socials">
+        <a class="social-btn">in</a>
+        <a class="social-btn">ig</a>
+        <a class="social-btn">fb</a>
+        <a class="social-btn">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Treatments</h4>
+      <ul class="footer-links">
+        <li><a href="#">Facials</a></li>
+        <li><a href="#">Massage</a></li>
+        <li><a href="#">Body rituals</a></li>
+        <li><a href="#">Nails</a></li>
+        <li><a href="#">Hair studio</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Salon</h4>
+      <ul class="footer-links">
+        <li><a href="#">Our story</a></li>
+        <li><a href="#">Meet the team</a></li>
+        <li><a href="#">Gift vouchers</a></li>
+        <li><a href="#">Membership</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit us</h4>
+      <ul class="footer-links">
+        <li><a href="#">Find us</a></li>
+        <li><a href="#">Book online</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Lumière Beauty & Spa. All rights reserved.</p>
+    <p>Designed with care · <a href="#">Privacy policy</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
